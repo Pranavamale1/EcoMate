@@ -24,7 +24,7 @@ class _WasteScanScreenState extends State<WasteScanScreen> {
   bool _scanning = false;
   Map<String, dynamic>? _result;
 
-  // ✨ Track verification status to prevent double points
+  // ✨ Track  status to prevent double points
   bool _isDisposalVerified = false;
 
   @override
@@ -44,23 +44,19 @@ class _WasteScanScreenState extends State<WasteScanScreen> {
         _image = File(pickedFile.path);
         _scanning = true;
         _result = null;
-        _isDisposalVerified = false; // Reset verification on new scan
+        _isDisposalVerified = false; // Reset  on new scan
       });
       _runClassification();
     }
   }
 
-  // 🧠 Run AI Logic (With Safety Rule)
   Future<void> _runClassification() async {
     if (_image == null) return;
 
-    // Simulate UX delay
     await Future.delayed(const Duration(seconds: 1));
 
-    // 'result' might be null here
     final result = await _mlService.classifyImage(_image!);
 
-    // ✅ FIX: Check if result is null before using it
     if (result == null) {
       setState(() {
         _scanning = false;
@@ -68,17 +64,12 @@ class _WasteScanScreenState extends State<WasteScanScreen> {
       return;
     }
 
-    // ----------------------------------------------------
-    // 🛡️ APPLY PYTHON SAFETY LOGIC HERE
-    // Logic: if predicted metal but low confidence (< 0.85), assume paper
-    // ----------------------------------------------------
     String label = result['label'];
     double confidence = result['confidence'] ?? 0.0;
 
     if (label == "metal" && confidence < 0.85) {
       debugPrint("🛡️ Safety Rule Triggered: Metal ($confidence) -> Paper");
       label = "paper";
-      // Update the result map to reflect the safety change
       result['label'] = "paper";
     }
     // ----------------------------------------------------
@@ -89,7 +80,6 @@ class _WasteScanScreenState extends State<WasteScanScreen> {
     });
   }
 
-  // ⚙️ HANDLER: User Clicks a Bin Button
   void _handleBinClick(BinType selectedBin) {
     if (_result == null || _isDisposalVerified) return;
 
@@ -500,7 +490,7 @@ class _WasteScanScreenState extends State<WasteScanScreen> {
               ],
             ),
           ] else ...[
-            // ✅ Success Verification Badge
+            // ✅ Success  Badge
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(16),

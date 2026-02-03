@@ -16,7 +16,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
   bool _isLoading = false;
 
   /// 🔑 YOUR GEMINI API KEY
-  static const String apiKey = "AIzaSyAXpeRht2C8HaptQsWF3vktSXKgqyDaJS8";
+  static const String apiKey = "PASTE_YOUR_API_KEY";
 
   /// 🌱 STRONG SYSTEM PROMPT (THIS IS THE FIX 🔥)
   final String systemPrompt = """
