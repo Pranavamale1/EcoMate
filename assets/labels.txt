@@ -1,0 +1,10 @@
+clean_glass
+coloured_glass
+e_waste_battries
+e_waste_laptop
+e_waste_mobile
+metal
+not_waste
+organic
+paper
+plastic
